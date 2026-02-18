@@ -6,7 +6,10 @@ class GetMessagesUseCase {
 
   GetMessagesUseCase(this.repository);
 
-  Stream<List<MessageEntity>> execute(String otherUserId, String currentUserId) {
+  Stream<List<MessageEntity>> execute(
+    String otherUserId,
+    String currentUserId,
+  ) {
     return repository.getMessages(otherUserId, currentUserId);
   }
 }

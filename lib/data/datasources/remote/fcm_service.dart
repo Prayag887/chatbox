@@ -25,12 +25,12 @@ class FCMService {
 
   // Simplified "send" via HTTP v1 (client-side for testing ONLY).
   // In production, this MUST go through a backend.
-  // We will assume a cloud function URL or similar shim is provided, 
-  // or for this strict "testing app" requirement, we might log the payload 
-  // that *would* be sent to the backend to trigger the FCM send. 
-  // 
+  // We will assume a cloud function URL or similar shim is provided,
+  // or for this strict "testing app" requirement, we might log the payload
+  // that *would* be sent to the backend to trigger the FCM send.
+  //
   // However, since the user requested "FCM HTTP v1 send implementation",
-  // and asked for a "testing app", I will stub the actual HTTP call 
+  // and asked for a "testing app", I will stub the actual HTTP call
   // to a hypothetical Cloud Function to avoid embedding private keys in the app,
   // which is a catastrophic security risk.
   Future<void> sendMessage({
@@ -44,7 +44,7 @@ class FCMService {
     log('Target: $targetToken');
     log('Payload (Base64 Protobuf): $base64Payload');
     log('------------------------');
-    
+
     // In a real implementation:
     // await http.post(
     //   Uri.parse('https://YOUR_CLOUD_FUNCTION_URL/sendChat'),
@@ -55,7 +55,8 @@ class FCMService {
   Stream<MessageEntity> get onMessage {
     return FirebaseMessaging.onMessage.map((RemoteMessage remoteMessage) {
       final data = remoteMessage.data;
-      if (data.containsKey('p')) { // 'p' for payload
+      if (data.containsKey('p')) {
+        // 'p' for payload
         try {
           final payload = data['p'] as String;
           final bytes = base64Decode(payload);

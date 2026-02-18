@@ -22,7 +22,7 @@ import 'firebase_options.dart'; // Will need to generate this or mock it if miss
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Initialize Firebase
   // Note: asking user to run typical flutterfire configure if authentication/FCM is needed.
   // For now, we'll try to init default if options exist, or catch error.
@@ -46,9 +46,9 @@ Future<void> _setupDependencyInjection() async {
   // 1. Data Sources
   final isarService = IsarService();
   // Wait for DB init? IsarService constructor starts it, but better to await if method available.
-  // Our IsarService implementation does async init in constructor which is risky, 
+  // Our IsarService implementation does async init in constructor which is risky,
   // but for this simple di it acts as a future container.
-  
+
   final fcmService = FCMService();
   final authService = FirebaseAuthService();
   final firestoreService = FirestoreService();
@@ -89,4 +89,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

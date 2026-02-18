@@ -28,4 +28,5 @@ class MessageModel {
 }
 
 enum MessageTypeIndex { text, image, system }
+
 enum MessageStatusIndex { sending, sent, delivered, read, failed }

@@ -13,9 +13,9 @@ class FirestoreService {
       'lastSeen': user.lastSeen.toIso8601String(),
     }, SetOptions(merge: true));
   }
-  
+
   Future<void> updateToken(String userId, String token) async {
-     await _firestore.collection('users').doc(userId).update({
+    await _firestore.collection('users').doc(userId).update({
       'fcmToken': token,
       'lastSeen': DateTime.now().toIso8601String(),
     });

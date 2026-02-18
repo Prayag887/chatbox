@@ -22,7 +22,7 @@ class LoginScreen extends StatelessWidget {
               if (vm.isLoading) {
                 return const CircularProgressIndicator();
               }
-              
+
               if (vm.currentUser != null) {
                 // Navigate to home if logged in
                 WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -46,7 +46,10 @@ class LoginScreen extends StatelessWidget {
                     icon: const Icon(Icons.login),
                     label: const Text('Enter as Guest'),
                     style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 32,
+                        vertical: 16,
+                      ),
                     ),
                   ),
                 ],

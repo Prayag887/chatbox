@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 enum MessageType { text, image, system }
+
 enum MessageStatus { sending, sent, delivered, read, failed }
 
 class MessageEntity extends Equatable {
@@ -23,5 +24,13 @@ class MessageEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, senderId, receiverId, content, timestamp, type, status];
+  List<Object?> get props => [
+    id,
+    senderId,
+    receiverId,
+    content,
+    timestamp,
+    type,
+    status,
+  ];
 }

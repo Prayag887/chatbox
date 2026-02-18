@@ -18,5 +18,12 @@ class UserEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, email, displayName, photoUrl, fcmToken, lastSeen];
+  List<Object?> get props => [
+    id,
+    email,
+    displayName,
+    photoUrl,
+    fcmToken,
+    lastSeen,
+  ];
 }

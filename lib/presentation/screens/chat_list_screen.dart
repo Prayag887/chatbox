@@ -22,9 +22,9 @@ class ChatListScreen extends StatelessWidget {
                 // We'll use a Builder or extension to access provider here in a real app,
                 // but for simplicity in this snippet structure:
                 // context.read<ChatListViewModel>().loadUsers();
-                // (Note: This context inside build() works if the provider is above, 
+                // (Note: This context inside build() works if the provider is above,
                 // but here it is created inside. Need a sub-builder or extract body)
-              }, 
+              },
             ),
           ],
         ),
@@ -33,13 +33,17 @@ class ChatListScreen extends StatelessWidget {
             if (vm.isLoading) {
               return const Center(child: CircularProgressIndicator());
             }
-            
+
             if (vm.users.isEmpty) {
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.people_outline, size: 64, color: Colors.grey),
+                    const Icon(
+                      Icons.people_outline,
+                      size: 64,
+                      color: Colors.grey,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       'No users found',
@@ -60,8 +64,12 @@ class ChatListScreen extends StatelessWidget {
                 final user = vm.users[index];
                 return ListTile(
                   leading: CircleAvatar(
-                    backgroundImage: user.photoUrl != null ? NetworkImage(user.photoUrl!) : null,
-                    child: user.photoUrl == null ? Text(user.displayName?[0] ?? '?') : null,
+                    backgroundImage: user.photoUrl != null
+                        ? NetworkImage(user.photoUrl!)
+                        : null,
+                    child: user.photoUrl == null
+                        ? Text(user.displayName?[0] ?? '?')
+                        : null,
                   ),
                   title: Text(user.displayName ?? 'Anonymous'),
                   subtitle: Text(user.id),
@@ -77,4 +85,3 @@ class ChatListScreen extends StatelessWidget {
     );
   }
 }
-

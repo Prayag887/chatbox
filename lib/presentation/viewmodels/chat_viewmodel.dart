@@ -27,13 +27,13 @@ class ChatViewModel extends ChangeNotifier {
     required String currentUserId,
     required String otherUserId,
     required String otherUserToken,
-  })  : _getMessagesUseCase = getMessagesUseCase,
-        _sendMessageUseCase = sendMessageUseCase,
-        _receiveMessageUseCase = receiveMessageUseCase,
-        _fcmService = fcmService,
-        _currentUserId = currentUserId,
-        _otherUserId = otherUserId,
-        _otherUserToken = otherUserToken {
+  }) : _getMessagesUseCase = getMessagesUseCase,
+       _sendMessageUseCase = sendMessageUseCase,
+       _receiveMessageUseCase = receiveMessageUseCase,
+       _fcmService = fcmService,
+       _currentUserId = currentUserId,
+       _otherUserId = otherUserId,
+       _otherUserToken = otherUserToken {
     _init();
   }
 
@@ -50,16 +50,18 @@ class ChatViewModel extends ChangeNotifier {
     // However, since we defined "Notifies UI via local state", relying on the DB stream is sufficient!
     // The FCMService -> ReceiveUseCase -> DB -> UI buffer is the correct flow.
     // So we just need to ensure the FCM listener is active globally or somewhere.
-    
+
     // For this testing app, we'll assume the global main.dart sets up the background handler,
     // but the foreground handler needs to be active.
     _fcmService.onMessage.listen((message) {
       // Only processing if it belongs to this chat or handling globally?
       // Best practice: Global handler saves to DB. DB Stream updates UI.
       // So we don't need to listen here directly for UI updates, just for logging or ensuring save.
-      if ((message.senderId == _otherUserId && message.receiverId == _currentUserId) ||
-          (message.senderId == _currentUserId && message.receiverId == _otherUserId)) {
-          _receiveMessageUseCase.execute(message);
+      if ((message.senderId == _otherUserId &&
+              message.receiverId == _currentUserId) ||
+          (message.senderId == _currentUserId &&
+              message.receiverId == _otherUserId)) {
+        _receiveMessageUseCase.execute(message);
       }
     });
   }

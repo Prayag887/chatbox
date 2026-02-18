@@ -28,19 +28,26 @@ class IsarService {
     });
   }
 
-  Future<List<MessageModel>> getMessagesForChat(String otherUserId, String currentUserId) async {
+  Future<List<MessageModel>> getMessagesForChat(
+    String otherUserId,
+    String currentUserId,
+  ) async {
     final isar = await db;
     return await isar.messageModels
         .filter()
-        .group((q) => q
-            .senderIdEqualTo(currentUserId)
-            .and()
-            .receiverIdEqualTo(otherUserId))
+        .group(
+          (q) => q
+              .senderIdEqualTo(currentUserId)
+              .and()
+              .receiverIdEqualTo(otherUserId),
+        )
         .or()
-        .group((q) => q
-            .senderIdEqualTo(otherUserId)
-            .and()
-            .receiverIdEqualTo(currentUserId))
+        .group(
+          (q) => q
+              .senderIdEqualTo(otherUserId)
+              .and()
+              .receiverIdEqualTo(currentUserId),
+        )
         .sortByTimestampDesc()
         .findAll();
   }
@@ -53,23 +60,30 @@ class IsarService {
         .findAll();
   }
 
-  Stream<List<MessageModel>> watchMessages(String otherUserId, String currentUserId) async* {
+  Stream<List<MessageModel>> watchMessages(
+    String otherUserId,
+    String currentUserId,
+  ) async* {
     final isar = await db;
     yield* isar.messageModels
         .filter()
-        .group((q) => q
-            .senderIdEqualTo(currentUserId)
-            .and()
-            .receiverIdEqualTo(otherUserId))
+        .group(
+          (q) => q
+              .senderIdEqualTo(currentUserId)
+              .and()
+              .receiverIdEqualTo(otherUserId),
+        )
         .or()
-        .group((q) => q
-            .senderIdEqualTo(otherUserId)
-            .and()
-            .receiverIdEqualTo(currentUserId))
+        .group(
+          (q) => q
+              .senderIdEqualTo(otherUserId)
+              .and()
+              .receiverIdEqualTo(currentUserId),
+        )
         .sortByTimestampDesc()
         .watch(fireImmediately: true);
   }
-  
+
   Future<void> clearAll() async {
     final isar = await db;
     await isar.writeTxn(() async {

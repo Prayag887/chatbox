@@ -27,7 +27,7 @@ class UserViewModel extends ChangeNotifier {
     _loginUseCase.authState.listen((user) async {
       _currentUser = user;
       notifyListeners();
-      
+
       if (user != null) {
         await _updateToken();
       }
@@ -49,18 +49,18 @@ class UserViewModel extends ChangeNotifier {
     try {
       // 1. Request Permission
       await _fcmService.requestPermission();
-      
+
       // 2. Get Token
       final token = await _fcmService.getToken();
       if (token != null) {
         await _updateFcmTokenUseCase.execute(token);
       }
-      
+
       // 3. Listen for refresh
       _fcmService.onTokenRefresh.listen((newToken) {
-         if (newToken != null) {
-           _updateFcmTokenUseCase.execute(newToken);
-         }
+        if (newToken != null) {
+          _updateFcmTokenUseCase.execute(newToken);
+        }
       });
     } catch (e) {
       debugPrint('Error updating FCM token: $e');

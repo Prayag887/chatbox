@@ -9,10 +9,7 @@ class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: '/login',
     routes: [
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginScreen(),
-      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/',
         builder: (context, state) => const ChatListScreen(),
@@ -20,8 +17,8 @@ class AppRouter {
           GoRoute(
             path: 'chat/:id',
             builder: (context, state) {
-               final id = state.pathParameters['id']!;
-               return ChatScreen(chatId: id);
+              final id = state.pathParameters['id']!;
+              return ChatScreen(chatId: id);
             },
           ),
           GoRoute(

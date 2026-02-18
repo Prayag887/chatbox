@@ -29,10 +29,9 @@ class UserRepositoryImpl implements UserRepository {
   Future<void> signInAnonymously() async {
     final user = await _authService.signInAnonymously();
     if (user != null) {
-      await _firestoreService.saveUser(UserEntity(
-        id: user.uid,
-        lastSeen: DateTime.now(),
-      ));
+      await _firestoreService.saveUser(
+        UserEntity(id: user.uid, lastSeen: DateTime.now()),
+      );
     }
   }
 
