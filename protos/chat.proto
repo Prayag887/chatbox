@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+// Defines the protocol for chat messages to be used with FCM data payloads.
+// Using Protobuf minimizes payload size (critical for FCM 4KB limit) and ensures type safety.
+
+package chat;
+
+// Main message exchanged between users
+message ChatMessage {
+  string id = 1;              // Unique ID of the message (UUID)
+  string sender_id = 2;       // ID of the user sending the message
+  string receiver_id = 3;     // ID of the user receiving the message
+  string content = 4;         // Text content or metadata for other types
+  int64 timestamp = 5;        // Unix timestamp in milliseconds
+  
+  enum Type {
+    TEXT = 0;
+    IMAGE = 1;
+    SYSTEM = 2;
+  }
+  Type type = 6;
+  
+  // Optional: For later use with read receipts
+  enum Status {
+    SENDING = 0;
+    SENT = 1;
+    DELIVERED = 2;
+    READ = 3;
+    FAILED = 4;
+  }
+  Status status = 7;
+}
+
+// Ack message sent back to sender to confirm delivery/read
+message MessageAck {
+  string message_id = 1;
+  string sender_id = 2;       // Who read/received it
+  string receiver_id = 3;     // Who sent the original message
+  int64 timestamp = 4;
+  
+  enum AckType {
+    DELIVERED = 0;
+    READ = 1;
+  }
+  AckType type = 5;
+}
